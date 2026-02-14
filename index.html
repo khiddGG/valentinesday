@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Valentine's Day ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* The Overlay/Welcome Screen */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ff4d6d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            color: white;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        #overlay h2 { font-size: 24px; margin-bottom: 20px; }
+        .big-heart { font-size: 80px; animation: beat 1s infinite; }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        h1 { color: #ff4d6d; font-size: 40px; }
+        p { font-size: 18px; color: #555; }
+
+        .heart, .flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            color: rgba(255,255,255,0.7);
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+        }
+
+        .flower {
+            font-size: 35px;
+            animation: bloom 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: scale(1.5) rotate(20deg) translateY(-20px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startEverything()">
+        <h2>Open Your Valentine's Card</h2>
+        <div class="big-heart">❤️</div>
+        <p>Click to Open</p>
+    </div>
+
+    <audio id="loveSong" loop>
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <h1>Happy Valentines Day ❤️</h1>
+        <p>You make my world brighter every single day.</p>
+        <p>I love you more than words can say!</p>
+    </div>
+
+    <script>
+        function startEverything() {
+            // Hide Overlay
+            const overlay = document.getElementById("overlay");
+            overlay.style.opacity = "0";
+            setTimeout(() => overlay.style.display = "none", 1000);
+
+            // Start Music
+            const audio = document.getElementById("loveSong");
+            audio.play().catch(e => console.log("Audio failed", e));
+
+            // Start Flower Blossoms
+            setInterval(autoPopFlower, 500);
+        }
+
+        function autoPopFlower() {
+            const flowers = ['🌸', '🌹', '🌷', '🌻', '🌼'];
+            const flower = document.createElement("div");
+            flower.classList.add("flower");
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            // Randomly position around the screen
+            flower.style.left = Math.random() * 90 + 5 + "vw";
+            flower.style.top = Math.random() * 90 + 5 + "vh";
+
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 2000);
+        }
+
+        // Constant floating hearts background
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
